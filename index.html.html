@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pen Pilots Reading Hub</title>
+<style>
+:root{--bg:#eef6ff;--card:#fff;--ink:#12324f;--mut:#5b7690;--pri:#1e6fd9;--acc:#ff8a1f;--ok:#1f9d55;--line:#cfe0f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b2a;--card:#182a40;--ink:#eaf3ff;--mut:#9bb4cc;--pri:#5aa2ff;--acc:#ffa24d;--ok:#4cc783;--line:#2a4262;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1b2a;--card:#182a40;--ink:#eaf3ff;--mut:#9bb4cc;--pri:#5aa2ff;--acc:#ffa24d;--ok:#4cc783;--line:#2a4262;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Comic Sans MS","Comic Relief","Trebuchet MS",Arial,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{text-align:center;padding:10px 0 4px}h1{margin:0;font-size:1.9rem;color:var(--pri)}.sub{color:var(--mut);margin:2px 0 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin:14px 0}
+.grades{display:flex;gap:10px;justify-content:center;margin:10px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 18px;font-weight:700;background:var(--pri);color:#fff;min-height:48px}
+button.alt{background:var(--acc);color:#1b1200}button.ghost{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+button.on{outline:4px solid var(--acc)}
+.weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.weeks button{padding:10px 0;font-size:1.1rem}
+.weeks button.rev{background:var(--ok)}
+h2{margin:0 0 6px;font-size:1.5rem}.badge{display:inline-block;background:var(--acc);color:#1b1200;border-radius:999px;padding:2px 12px;font-weight:700;font-size:.9rem}
+.passage{font-size:1.45rem;line-height:1.9;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.vw{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px dashed var(--line);padding:10px 2px}
+.vw b{font-size:1.35rem}.vw span{font-size:1.25rem;color:var(--mut)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.note{color:var(--mut);font-size:.9rem;text-align:center}
+[dir=rtl]{unicode-bidi:isolate}
+</style></head><body><div class="wrap">
+<header><h1>✈️ Pen Pilots Reading Hub</h1><p class="sub">Read, listen, copy and learn!</p></header>
+<div id="app"></div>
+<p id="warn" class="note" style="display:none;color:var(--acc);font-weight:700"></p>
+<p class="note">Tip: if you cannot hear the voice, turn up the volume, switch off silent mode, and open this page in Chrome or Safari.</p>
+</div>
+<script>
+var D={"g4": [{"t": "Jobs Around Us", "p": "My family has many jobs. My uncle is an architect and he designs tall buildings. My aunt is a nurse. Today a builder is fixing our wall. My neighbour is a photographer and my cousin is a dentist.", "v": [["architect", "مهندس معماري"], ["builder", "بنّاء"], ["dentist", "طبيب أسنان"], ["nurse", "ممرض"], ["photographer", "مصور"], ["police officer", "ضابط شرطة"]], "r": false}, {"t": "Smoke Jumpers", "p": "Smoke jumpers are brave firefighters. They usually fight fires in forests every summer. They jump from planes. Now they are training for a new fire season. They often work in a team, and the job is very difficult.", "v": [["firefighter", "رجل إطفاء"], ["forest", "غابة"], ["jump", "يقفز"], ["training", "تدريب"], ["team", "فريق"], ["difficult", "صعب"]], "r": false}, {"t": "Pearl Divers", "p": "Long ago, pearl divers worked in the sea near Bahrain. They dived deep and opened the oysters carefully. They collected the pearls in a basket. It was a difficult job, but they were very proud.", "v": [["dive", "يغوص"], ["pearl", "لؤلؤة"], ["oyster", "محارة"], ["collect", "يجمع"], ["carefully", "بحرص"], ["proud", "فخور"]], "r": false}, {"t": "Let's Have Fun!", "p": "Yesterday, we played a game in the playground. I counted to twenty, and my friends ran and hid. I looked for them everywhere. When I touched Sami, he laughed. We didn't have video games, but it was a fun day.", "v": [["count", "يعدّ"], ["hide", "يختبئ"], ["look for", "يبحث عن"], ["run", "يركض"], ["touch", "يلمس"], ["playground", "ملعب"]], "r": false}, {"t": "Review: Units 1-2", "p": "Yesterday, we had a jobs day at school. A builder showed us his tools, and a firefighter talked about his training. We played a hiding game and hid carefully behind the trees. Then we drew pictures of pearl divers. It was a great day.", "v": [["builder", "بنّاء"], ["firefighter", "رجل إطفاء"], ["training", "تدريب"], ["hide", "يختبئ"], ["carefully", "بحرص"], ["pearl", "لؤلؤة"]], "r": true}, {"t": "Eid in Bahrain", "p": "Last Eid, my family ate traditional food at my grandmother's house. We gave presents to the children. In the evening, we saw a parade in the street. Some people wore costumes. It was a happy celebration.", "v": [["traditional", "تقليدي"], ["present", "هدية"], ["parade", "موكب"], ["costume", "زي تنكري"], ["decoration", "زينة"], ["celebration", "احتفال"]], "r": false}, {"t": "Eric Moussambani", "p": "Eric Moussambani was a swimmer from Equatorial Guinea. He could not swim well, but he was brave. At the Olympic Games, he swam alone. He was nervous and very tired. Everyone cheered, and they were surprised when he finished the race.", "v": [["swimmer", "سبّاح"], ["brave", "شجاع"], ["tired", "متعب"], ["nervous", "متوتر"], ["surprised", "متفاجئ"], ["race", "سباق"]], "r": false}, {"t": "Manama", "p": "Bahrain is an island. Manama is the most important city in Bahrain. It is the busiest place in the country. The homes by the beach are more popular than the homes in the desert. You can see an old castle and a long bridge.", "v": [["island", "جزيرة"], ["important", "مهم"], ["popular", "مشهور"], ["desert", "صحراء"], ["castle", "قلعة"], ["bridge", "جسر"]], "r": false}, {"t": "Cool Clothes", "p": "It is cold today, so I wear a jumper and boots. My brother wears a hat. Whose striped shirt is this? It's mine! We wear socks to keep our feet warm. My jeans are comfortable.", "v": [["jumper", "كنزة"], ["boots", "حذاء طويل"], ["striped", "مخطط"], ["socks", "جوارب"], ["jeans", "جينز"], ["comfortable", "مريح"]], "r": false}, {"t": "Review: Units 3-6", "p": "Last Friday, my family visited an island near Bahrain. We saw a traditional parade in the street. A brave man in a striped costume walked on a rope. We were surprised and we clapped. Then we ate lunch near the beach.", "v": [["island", "جزيرة"], ["traditional", "تقليدي"], ["parade", "موكب"], ["brave", "شجاع"], ["striped", "مخطط"], ["surprised", "متفاجئ"]], "r": true}], "g5": [{"t": "Letters and Post", "p": "Have you ever sent a letter in the post? My grandfather has written many letters to his friends. He puts a stamp on the envelope and posts it in the red postbox. I have never written a letter, but I have sent a postcard.", "v": [["letter", "رسالة"], ["envelope", "مظروف"], ["stamp", "طابع بريد"], ["postbox", "صندوق البريد"], ["postcard", "بطاقة بريدية"], ["post", "يرسل بالبريد"]], "r": false}, {"t": "Time Capsules", "p": "A time capsule is a box with special objects inside. People bury it in the ground and open it many years later. This capsule has been under the ground since 1970. It has a magazine and a newspaper inside. Our school has never made one, but we want to.", "v": [["time capsule", "كبسولة الزمن"], ["object", "شيء"], ["bury", "يدفن"], ["magazine", "مجلة"], ["newspaper", "صحيفة"], ["ground", "أرض"]], "r": false}, {"t": "Life in the Desert", "p": "The Tuareg are nomads in Niger. They sleep in tents with soft carpets and cushions. They cook food in a pot on the fire. They don't have electricity, but they have a rich culture and their own language. They leave a place when the animals need new grass.", "v": [["carpet", "سجادة"], ["cushion", "وسادة"], ["fire", "نار"], ["pot", "قدر"], ["language", "لغة"], ["leave", "يغادر"]], "r": false}, {"t": "The Zapp Family", "p": "The Zapp family have travelled around the world in an old car. They have already visited more than eighty countries. They have just left Dublin, and they are driving to the next city. They haven't finished their journey yet.", "v": [["journey", "رحلة"], ["country", "بلد"], ["visit", "يزور"], ["already", "بالفعل"], ["just", "للتو"], ["yet", "بعد"]], "r": false}, {"t": "Review: Units 1-2", "p": "My grandfather has written a letter to a friend in another country. He has put a stamp on the envelope, but he hasn't posted it yet. His friend speaks a different language and sits on a soft carpet when he reads. They have been friends since 1990. The journey of the letter is long.", "v": [["letter", "رسالة"], ["stamp", "طابع بريد"], ["carpet", "سجادة"], ["language", "لغة"], ["journey", "رحلة"], ["country", "بلد"]], "r": true}, {"t": "Challenges", "p": "Yesterday, there was a chess competition at our school. The sun was shining when the players arrived. They were sitting at a big board and they were thinking carefully. Ali took part and he won the first prize. He was a very happy winner.", "v": [["competition", "مسابقة"], ["take part", "يشارك"], ["win", "يفوز"], ["winner", "فائز"], ["prize", "جائزة"], ["chess", "شطرنج"]], "r": false}, {"t": "Pancakes!", "p": "My mother prepares pancakes at the weekend. She mixes flour, sugar and butter with milk and eggs. Then she cooks them in a pan. They are delicious with honey. This is the breakfast that I like best.", "v": [["prepare", "يحضّر"], ["flour", "طحين"], ["sugar", "سكر"], ["butter", "زبدة"], ["honey", "عسل"], ["delicious", "لذيذ"]], "r": false}, {"t": "Animal Kingdom", "p": "A harpy eagle is heavier than a golden eagle, and its wings are very big. A snake isn't a mammal, but a mouse is. A lion isn't as fast as a cheetah. Polar bears have thick, furry coats because it is too cold in the Arctic.", "v": [["eagle", "نسر"], ["snake", "ثعبان"], ["wing", "جناح"], ["mammal", "ثديي"], ["furry", "مشعر"], ["thick", "سميك"]], "r": false}, {"t": "Helping the Environment", "p": "Our town didn't use to recycle. People used to throw away plastic bags and bottles. Now we collect them and reuse them. We also turn off the lights when we leave a room. Small actions can help our planet.", "v": [["recycle", "يعيد التدوير"], ["throw away", "يرمي"], ["collect", "يجمع"], ["reuse", "يعيد الاستخدام"], ["turn off", "يطفئ"], ["plastic", "بلاستيك"]], "r": false}, {"t": "Review: Units 3-6", "p": "Last week, our school had a Green Day competition. Each class made a poster about animals and the environment. The winners drew an eagle and a polar bear with thick fur. Their poster said, \"Please recycle plastic.\" They won a prize, and we ate delicious cake.", "v": [["competition", "مسابقة"], ["prize", "جائزة"], ["eagle", "نسر"], ["thick", "سميك"], ["recycle", "يعيد التدوير"], ["delicious", "لذيذ"]], "r": true}]};
+var app=document.getElementById('app');
+var VOICES=[];function loadV(){try{VOICES=speechSynthesis.getVoices()||[]}catch(e){}}
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function warn(m){var n=document.getElementById('warn');if(n){n.textContent=m;n.style.display='block'}}
+function say(t,rate){
+ if(!('speechSynthesis' in window)){warn('This browser cannot read aloud. Please open the page in Chrome (Android) or Safari (iPhone).');return}
+ try{
+  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel()}
+  speechSynthesis.resume();loadV();
+  var vs=VOICES.filter(function(v){return /^en/i.test(v.lang)});
+  var pick=vs.filter(function(v){return /GB/i.test(v.lang)})[0]||vs.filter(function(v){return /US/i.test(v.lang)})[0]||vs[0];
+  var parts=t.match(/[^.!?]+[.!?]*/g)||[t];
+  var started=false;
+  setTimeout(function(){
+   parts.forEach(function(p,i){
+    var u=new SpeechSynthesisUtterance(p.trim());
+    if(pick){u.voice=pick;u.lang=pick.lang}else{u.lang='en-US'}
+    u.rate=rate||0.85;u.volume=1;
+    if(i===0)u.onstart=function(){started=true;warn('')};
+    u.onerror=function(){warn('The voice could not play. Check the sound is on and silent mode is off.')};
+    speechSynthesis.speak(u)});
+   setTimeout(function(){if(!started&&!speechSynthesis.speaking)warn('No sound? Turn off silent mode, raise the media volume, and open this page in Chrome or Safari (not inside WhatsApp or another app).')},2500)
+  },80)
+ }catch(e){warn('The voice could not start on this device.')}
+}
+function stop(){try{speechSynthesis.cancel()}catch(e){}}
+function parse(){var m=/^#g([45])w(\d+)(-vocab)?$/.exec(location.hash);if(!m)return null;var w=+m[2];if(w<1||w>10)return null;return{g:+m[1],w:w,v:!!m[3]}}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function home(sel){
+ var g=sel||4,h='<div class="card"><h2>Choose your grade</h2><div class="grades"><button class="'+(g==4?'on':'')+'" data-g="4">Grade 4</button><button class="'+(g==5?'on':'')+'" data-g="5">Grade 5</button></div><h2>Choose your week</h2><div class="weeks">';
+ D['g'+g].forEach(function(x,i){h+='<button class="'+(x.r?'rev':'')+'" data-w="'+(i+1)+'" data-g="'+g+'">'+(i+1)+'</button>'});
+ h+='</div><p class="note">Green weeks are review weeks.</p></div>';app.innerHTML=h;
+ app.querySelectorAll('.grades button').forEach(function(b){b.onclick=function(){home(+b.dataset.g)}});
+ app.querySelectorAll('.weeks button').forEach(function(b){b.onclick=function(){location.hash='g'+b.dataset.g+'w'+b.dataset.w}});
+}
+function page(s){
+ var x=D['g'+s.g][s.w-1],h='';
+ var prev=s.w>1?'g'+s.g+'w'+(s.w-1):null,next=s.w<10?'g'+s.g+'w'+(s.w+1):null;
+ h+='<div class="card"><span class="badge">Grade '+s.g+' · Week '+s.w+'</span><h2>'+esc(x.t)+'</h2>';
+ if(!s.v){
+  h+='<div class="passage">'+esc(x.p)+'</div><div class="row"><button id="l1">🔊 Listen</button><button id="l2" class="alt">🐢 Listen slowly</button><button id="st" class="ghost">⏹ Stop</button></div>';
+  h+='<div class="row"><button class="ghost" id="tov">Vocabulary ➜</button></div>';
+ }else{
+  h+='<h2 style="font-size:1.2rem;color:var(--mut)">Vocabulary</h2>';
+  x.v.forEach(function(w,i){h+='<div class="vw"><b>'+esc(w[0])+'</b><span dir="rtl" lang="ar">'+esc(w[1])+'</span><button data-i="'+i+'" class="alt" aria-label="Listen to '+esc(w[0])+'">🔊</button></div>'});
+  h+='<div class="row"><button class="ghost" id="tor">➜ Reading passage</button></div>';
+ }
+ h+='</div><div class="nav">'+(prev?'<button class="ghost" id="pv">⬅ Week '+(s.w-1)+'</button>':'<span></span>')+'<button class="ghost" id="hm">All weeks</button>'+(next?'<button class="ghost" id="nx">Week '+(s.w+1)+' ➡</button>':'<span></span>')+'</div>';
+ app.innerHTML=h;
+ var q=function(i){return document.getElementById(i)};
+ if(q('l1')){q('l1').onclick=function(){say(x.p,.85)};q('l2').onclick=function(){say(x.p,.6)};q('st').onclick=stop;q('tov').onclick=function(){location.hash='g'+s.g+'w'+s.w+'-vocab'}}
+ app.querySelectorAll('.vw button').forEach(function(b){b.onclick=function(){say(x.v[+b.dataset.i][0],.7)}});
+ if(q('tor'))q('tor').onclick=function(){location.hash='g'+s.g+'w'+s.w};
+ if(q('pv'))q('pv').onclick=function(){location.hash=prev};if(q('nx'))q('nx').onclick=function(){location.hash=next};
+ q('hm').onclick=function(){location.hash=''};
+}
+function route(){stop();var s=parse();if(s)page(s);else home(parse()&&parse().g);window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+</script></body></html>
